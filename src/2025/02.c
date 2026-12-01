@@ -4,8 +4,8 @@
 
 static void solve(const char* input)
 {
-    int part_a = 0;
-    int part_b = 0;
+    // int part_a = 0;
+    // int part_b = 0;
 
     const char* p = input;
     while (*p) {
