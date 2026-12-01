@@ -1,10 +1,17 @@
 #pragma once
 
+#include <assert.h>
 #include <stdint.h>
 
 static inline int is_digit(char c)
 {
     return c >= '0' && c <= '9';
+}
+
+static inline int to_digit(char c)
+{
+    assert(is_digit(c));
+    return c - '0';
 }
 
 // Read an unsigned decimal number and leave the cursor on the first non-digit.
