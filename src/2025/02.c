@@ -1,6 +1,7 @@
-#include "print.h"
-#include "register.h"
-#include "stdlib.h"
+#include "lib/parse.h"
+#include "lib/print.h"
+#include "core/register.h"
+#include <stdlib.h>
 
 static void solve(const char* input)
 {
@@ -9,21 +10,14 @@ static void solve(const char* input)
 
     const char* p = input;
     while (*p) {
-        uint64_t range_start, range_end;
-        while (*p >= '0' && *p <= '9') {
-            range_start = range_start * 10 + (uint64_t)(*p - '0');
-            ++p;
-        }
+        uint64_t range_start = parse_u64(&p);
+        skip_to_digit(&p); // Move past the `-`
+        uint64_t range_end = parse_u64(&p);
+        skip_to_digit(&p); // Move past the comma
 
-        ++p; // Move past the `-`
-
-        while (*p >= '0' && *p <= '9') {
-            range_end = range_end * 10 + (uint64_t)(*p - '0');
-            ++p;
-        }
-
-        ++p; // Move past the comma
-
+        // TODO: use the range once part A is written
+        (void)range_start;
+        (void)range_end;
     }
 
     print_a("Not implemented");

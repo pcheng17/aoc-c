@@ -1,6 +1,6 @@
-#ifndef AOC_INPUT_H
-#define AOC_INPUT_H
+#pragma once
 
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -31,5 +31,3 @@ static inline char* aoc_read_input(int year, int day)
     snprintf(path, sizeof(path), "./inputs/%04d/%02d.txt", year, day);
     return aoc_read_file(path);
 }
-
-#endif // AOC_INPUT_H

@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include "input.h"
-#include "solution.h"
+#include "core/input.h"
+#include "core/solution.h"
 
 #ifdef __APPLE__
 #include <mach-o/getsect.h>
@@ -21,9 +21,9 @@ int compare_solutions(const void* a, const void* b)
 
 int main(int argc, char** argv)
 {
-    const int run_all = argc == 1;
-    const int target_year = run_all ? -1 : atoi(argv[1]);
-    const int target_day = run_all ? -1 : atoi(argv[2]);
+    // No args: run everything. Year only: run that whole year. Year and day: run one day.
+    const int target_year = argc >= 2 ? atoi(argv[1]) : -1;
+    const int target_day = argc >= 3 ? atoi(argv[2]) : -1;
 
 #ifdef __APPLE__
     unsigned long size = 0;
@@ -47,7 +47,7 @@ int main(int argc, char** argv)
     for (const AoCSolution** s = start; s < stop; ++s)
     {
         const AoCSolution* sol = *s;
-        if (run_all || (sol->year == target_year && sol->day == target_day))
+        if ((target_year < 0 || sol->year == target_year) && (target_day < 0 || sol->day == target_day))
         {
             printf("---- %04d, Day %02d  ----\n", sol->year, sol->day);
 

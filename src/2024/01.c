@@ -1,6 +1,7 @@
-#include "print.h"
-#include "register.h"
-#include "stdlib.h"
+#include "lib/parse.h"
+#include "lib/print.h"
+#include "core/register.h"
+#include <stdlib.h>
 
 int compare(const void* a, const void* b)
 {
@@ -24,22 +25,10 @@ static void solve(const char* input)
     const char* p = input;
     int idx = 0;
     while (*p) {
-        int32_t l = 0;
-        while (*p >= '0' && *p <= '9') {
-            l = l * 10 + (int)(*p - '0');
-            ++p;
-        }
-
-        // Move past the white space
-        p += 3;
-
-        int32_t r = 0;
-        while (*p >= '0' && *p <= '9') {
-            r = r * 10 + (int)(*p - '0');
-            ++p;
-        }
-
-        ++p; // Move past the newline
+        int32_t l = parse_i32(&p);
+        skip_to_digit(&p);
+        int32_t r = parse_i32(&p);
+        skip_to_digit(&p);
 
         left[idx] = l;
         right[idx] = r;

@@ -1,5 +1,4 @@
-#ifndef AOC_SOLUTION_H
-#define AOC_SOLUTION_H
+#pragma once
 
 #include <stdint.h>
 
@@ -8,5 +7,3 @@ typedef struct {
     int8_t day;
     void (*solve)(const char* input);
 } AoCSolution;
-
-#endif // AOC_SOLUTION_H

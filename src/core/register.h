@@ -1,5 +1,4 @@
-#ifndef AOC_REGISTER_H
-#define AOC_REGISTER_H
+#pragma once
 
 #include "solution.h"
 
@@ -17,5 +16,3 @@
     static const AoCSolution* CONCAT(__aoc_ptr_, __LINE__)                 \
         __attribute__((used, section("aoc_solutions"))) = &CONCAT(__aoc_sol_, __LINE__);
 #endif
-
-#endif // AOC_REGISTER_H

@@ -1,23 +1,20 @@
-#include "print.h"
-#include "register.h"
-#include "stdlib.h"
+#include "lib/parse.h"
+#include "lib/print.h"
+#include "core/register.h"
+#include <stdlib.h>
 
 static void solve(const char* input)
 {
-    int dial = 50;
-    int part_a = 0;
-    int part_b = 0;
+    int32_t dial = 50;
+    int32_t part_a = 0;
+    int32_t part_b = 0;
 
     const char* p = input;
     while (*p) {
         int8_t dir = (*p == 'R');
         ++p;
 
-        int amount = 0;
-        while (*p >= '0' && *p <= '9') {
-            amount = amount * 10 + (*p - '0');
-            ++p;
-        }
+        int32_t amount = parse_i32(&p);
 
         // Skip newline
         ++p;
