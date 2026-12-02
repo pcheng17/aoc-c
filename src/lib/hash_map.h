@@ -8,12 +8,12 @@
 // you find the key or an empty slot. When the table gets half full, you
 // double its size and re-insert every entry.
 
+#include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct
-{
+typedef struct {
     uint64_t* keys;
     int64_t* values;
     uint8_t* used;
@@ -70,4 +70,28 @@ static inline void hash_map_grow(HashMap* m) {
     }
     hash_map_free(m);
     *m = out;
+}
+
+static inline void hash_map_insert(HashMap* m, uint64_t key, int64_t value) {
+    if (2 * (m->len + 1) > m->cap) {
+        hash_map_grow(m);
+    }
+    uint64_t i = hash_map_slot(m, key);
+    if (m->used[i]) {
+        m->values[i] = value;
+    } else {
+        m->used[i] = 1;
+        m->keys[i] = key;
+        m->values[i] = value;
+        ++m->len;
+    }
+}
+
+static inline bool hash_map_get(HashMap* m, uint64_t key, int64_t* value) {
+    uint64_t i = hash_map_slot(m, key);
+    if (m->used[i]) {
+        *value = m->values[i];
+        return true;
+    }
+    return false;
 }
