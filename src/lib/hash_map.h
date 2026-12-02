@@ -12,7 +12,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct {
+typedef struct
+{
     uint64_t* keys;
     int64_t* values;
     uint8_t* used;
@@ -49,9 +50,24 @@ static inline void hash_map_free(HashMap* m) {
 static inline uint64_t hash_map_slot(HashMap* m, uint64_t key) {
     uint64_t mask = m->cap - 1;
     uint64_t i = hash64(key) & mask;
-    while (m->used[i] && m->keys[i] != key)
-    {
+    while (m->used[i] && m->keys[i] != key) {
         i = (i + 1) & mask;
     }
     return i;
+}
+
+static inline void hash_map_grow(HashMap* m) {
+    HashMap out;
+    hash_map_init(&out, m->cap * 2);
+    for (uint64_t i = 0; i < m->cap; ++i) {
+        if (m->used[i]) {
+            uint64_t newSlot = hash_map_slot(&out, m->keys[i]);
+            out.used[newSlot] = 1;
+            out.keys[newSlot] = m->keys[i];
+            out.values[newSlot] = m->values[i];
+            ++out.len;
+        }
+    }
+    hash_map_free(m);
+    *m = out;
 }
