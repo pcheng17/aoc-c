@@ -8,6 +8,7 @@
 // you find the key or an empty slot. When the table gets half full, you
 // double its size and re-insert every entry.
 
+#include <assert.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -30,6 +31,7 @@ static inline uint64_t hash64(uint64_t x) {
 }
 
 static inline void hash_map_init(HashMap* m, uint64_t cap) {
+    assert(cap > 0 && (cap & (cap - 1)) == 0 && "hash_map_init: cap must be a power of 2");
     m->cap = cap;
     m->len = 0;
     m->keys = calloc(cap, sizeof(*m->keys));
